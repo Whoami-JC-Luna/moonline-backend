@@ -6,6 +6,9 @@ REST API for MoonLine: AI virtual assistants that know each user's notes, tasks,
 
 **Stack:** Python 3.13+ · FastAPI · SQLAlchemy 2 · MySQL 8 · Pydantic v2 · JWT (PyJWT) · Argon2id · OpenAI
 
+> **About this repository:** this is a clean copy of the project, published to showcase it. Development took
+> place in a private repository, so the history here starts from the finished version.
+>
 > The codebase, the API documentation and [SECURITY.md](SECURITY.md) are written in Spanish.
 
 ## API documentation
