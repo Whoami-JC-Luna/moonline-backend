@@ -10,6 +10,35 @@ API REST de MoonLine: asistentes virtuales con IA que conocen las notas, tareas,
 > en un repositorio privado, por eso el historial empieza en la versión actual. Este repositorio contiene la API
 > REST; el frontend y la configuración de despliegue (Docker) están en repositorios privados.
 
+## Qué hace MoonLine
+
+<img width="1906" height="958" alt="MoonLine web app" src="https://github.com/user-attachments/assets/04959f17-e7ee-4d1f-a046-2482e9749190" />
+
+MoonLine es un espacio personal organizado alrededor de asistentes con IA. Cada usuario crea sus propios
+asistentes y organiza su información alrededor de ellos; al chatear con un asistente, este responde usando esa
+información como contexto. Esta API da servicio a toda la aplicación:
+
+- **Asistentes con personalidad propia.** El usuario crea los asistentes que necesite (estudios, trabajo, vida
+  personal…) y define cómo debe hablar cada uno mediante un prompt de personalidad.
+- **Notas, tareas y eventos.** Notas de texto libre; tareas con prioridad, estado (pendiente, en progreso,
+  completada) y fecha límite; eventos de calendario con fecha y hora. Cada elemento puede ir ligado a un
+  asistente o quedar suelto.
+- **Documentos privados.** PDF, imágenes, texto, Markdown, CSV y documentos de Office/LibreOffice asociados a un
+  asistente, que solo puede descargar su dueño.
+- **Chat con IA con contexto.** Cada asistente responde conociendo sus notas, tareas, eventos y títulos de
+  documentos, además de la conversación reciente.
+- **Cuentas y sesiones.** Registro, inicio de sesión, cierre de sesión en un dispositivo o en todos, y cambio de
+  contraseña.
+
+### Qué ocurre con un mensaje del chat
+
+1. La API comprueba que el asistente es del usuario y que le queda cuota de tokens.
+2. Construye el contexto: la personalidad del asistente, sus notas, tareas, eventos y títulos de documentos
+   (marcados como datos, no como instrucciones) y los últimos mensajes de la conversación.
+3. Llama a OpenAI con la conexión a la base de datos ya liberada, para que una respuesta lenta no bloquee el resto
+   de la API.
+4. Guarda el mensaje del usuario, la respuesta y los tokens consumidos, que alimentan las cuotas diaria y mensual.
+
 ## Documentación de la API
 
 **[Ver la documentación](https://whoami-jc-luna.github.io/moonline-backend/)**: los 33 endpoints con ejemplos de

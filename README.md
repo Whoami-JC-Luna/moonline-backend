@@ -12,6 +12,32 @@ REST API for MoonLine: AI virtual assistants that know each user's notes, tasks,
 >
 > The codebase, the API documentation and [SECURITY.md](SECURITY.md) are written in Spanish.
 
+## What MoonLine does
+
+<img width="1906" height="958" alt="MoonLine web app" src="https://github.com/user-attachments/assets/04959f17-e7ee-4d1f-a046-2482e9749190" />
+
+MoonLine is a personal workspace built around AI assistants. Each user creates their own assistants and organizes
+their information around them; when they chat with an assistant, it answers using that information as context.
+This API powers the whole app:
+
+- **Assistants with their own personality.** Users create as many assistants as they need (studies, work,
+  personal life…) and define how each one should talk through a personality prompt.
+- **Notes, tasks and events.** Free-text notes; tasks with priority, status (pending, in progress, done) and due
+  date; calendar events with date and time. Each item can be linked to an assistant or kept on its own.
+- **Private documents.** PDF, images, text, Markdown, CSV and Office/LibreOffice files attached to an assistant,
+  downloadable only by their owner.
+- **AI chat with context.** Each assistant answers knowing its notes, tasks, events and document titles, plus the
+  recent conversation.
+- **Accounts and sessions.** Sign-up, login, logout from one or every device, and password change.
+
+### How a chat message is handled
+
+1. The API checks that the assistant belongs to the user and that they still have token quota left.
+2. It builds the context: the assistant's personality, its notes, tasks, events and document titles (marked as
+   data, not instructions) and the last messages of the conversation.
+3. It calls OpenAI with the database connection already released, so a slow answer doesn't block the rest of the API.
+4. It stores the user's message, the reply and the tokens used, which feed the daily and monthly quotas.
+
 ## API documentation
 
 **[View the documentation](https://whoami-jc-luna.github.io/moonline-backend/)**: all 33 endpoints with request
