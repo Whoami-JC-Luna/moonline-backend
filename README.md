@@ -14,7 +14,7 @@ REST API for MoonLine: AI virtual assistants that know each user's notes, tasks,
 
 ## What MoonLine does
 
-<img width="1906" height="958" alt="MoonLine web app" src="https://github.com/user-attachments/assets/04959f17-e7ee-4d1f-a046-2482e9749190" />
+<img src="docs/img/chat.webp" alt="Chatting with an assistant that answers using the user's tasks and events" />
 
 MoonLine is a personal workspace built around AI assistants. Each user creates their own assistants and organizes
 their information around them; when they chat with an assistant, it answers using that information as context.
@@ -29,6 +29,8 @@ This API powers the whole app:
 - **AI chat with context.** Each assistant answers knowing its notes, tasks, events and document titles, plus the
   recent conversation.
 - **Accounts and sessions.** Sign-up, login, logout from one or every device, and password change.
+
+<img src="docs/img/panel.webp" alt="MoonLine dashboard with assistants, tasks, calendar, documents and notes" />
 
 ### How a chat message is handled
 
@@ -83,7 +85,7 @@ app/
 │   ├── documentacion.py # OpenAPI description and shared error responses
 │   └── routes/          # one router per resource
 └── services/            # business logic (sessions, CAPTCHA, AI chat, file storage)
-docs/                    # generated API documentation (Redoc + OpenAPI)
+docs/                    # generated API documentation (Redoc + OpenAPI) and screenshots
 migraciones/             # esquema.sql (new database) and migrations for an existing one
 scripts/                 # documentation and SQL schema generation
 tests/                   # pytest suite (temporary SQLite, no MySQL or OpenAI needed)
