@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Contraseñas inventadas de los tests de login fallido"
+regexTarget = "match"
+regexes = ['''"incorrecta-123456"''', '''"loquesea12345"''']

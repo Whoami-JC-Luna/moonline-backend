@@ -1,0 +1,20 @@
+# Secretos
+.env
+
+# Entorno y cachés de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Ficheros subidos por los usuarios
+uploads/*
+!uploads/.gitkeep
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store

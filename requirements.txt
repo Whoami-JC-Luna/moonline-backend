@@ -1,0 +1,17 @@
+# Dependencias de producción (versiones fijadas y auditadas con pip-audit)
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+email-validator==2.4.0
+SQLAlchemy==2.1.9
+PyMySQL==1.2.4
+cryptography==50.0.2
+PyJWT==2.15.1
+argon2-cffi==25.1.0
+bcrypt==5.0.0            # solo para verificar y migrar hashes antiguos a Argon2id
+python-multipart==0.0.34
+slowapi==0.1.10
+httpx==0.29.0
+openai==3.60.0

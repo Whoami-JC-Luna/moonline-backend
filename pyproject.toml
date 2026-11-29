@@ -1,0 +1,29 @@
+[project]
+name = "moonline-backend"
+version = "1.0.0"
+description = "Backend de MoonLine: asistentes virtuales con IA (FastAPI + MySQL + OpenAI)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Juan Carlos Luna Samaniego" }]
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["venv", "uploads"]
+
+[tool.ruff.lint]
+# E/W estilo, F errores, I imports, UP sintaxis moderna, B bugbear, SIM simplificaciones
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+no_implicit_optional = true
