@@ -5,5 +5,5 @@ ruff==0.17.6
 mypy==2.4.1        # comprobación de tipos
 bandit==1.9.4      # análisis estático de seguridad (SAST)
 pip-audit==2.10.1  # CVE en dependencias (OWASP A03:2025)
-locust==2.47.0     # pruebas de carga
+locust==2.48.0     # pruebas de carga
 Brotli>=1.2.0      # locust lo instala; con versiones anteriores el cliente de OpenAI falla al leer respuestas
