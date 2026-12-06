@@ -14,4 +14,4 @@ bcrypt==5.0.0            # solo para verificar y migrar hashes antiguos a Argon2
 python-multipart==0.0.34
 slowapi==0.1.10
 httpx==0.29.0
-openai==3.60.0
+openai==3.63.0
